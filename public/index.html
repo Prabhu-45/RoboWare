@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Robot Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span>RoboWare</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-page="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Task Assignment</span>
+                </li>
+                <li class="nav-item" data-page="robots">
+                    <i class="fas fa-robot"></i>
+                    <span>Robot Fleet</span>
+                </li>
+                <li class="nav-item" data-page="simulation">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Live Simulation</span>
+                </li>
+                <li class="nav-item" data-page="picklists">
+                    <i class="fas fa-list-check"></i>
+                    <span>Pick Lists</span>
+                </li>
+                <li class="nav-item" data-page="billing">
+                    <i class="fas fa-receipt"></i>
+                    <span>Billing & Orders</span>
+                </li>
+                <li class="nav-item" data-page="charging">
+                    <i class="fas fa-battery-three-quarters"></i>
+                    <span>Battery Status</span>
+                </li>
+                <li class="nav-item" data-page="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </li>
+                <li class="nav-item" data-page="maintenance">
+                    <i class="fas fa-wrench"></i>
+                    <span>Maintenance</span>
+                </li>
+                <li class="nav-item" data-page="admin">
+                    <i class="fas fa-cog"></i>
+                    <span>Admin Panel</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title">Dashboard</h1>
+                    <div class="breadcrumb">
+                        <span>Home</span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span class="current-page">Dashboard</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="system-status">
+                        <div class="status-indicator online"></div>
+                        <span>System Online</span>
+                    </div>
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="userName">Loading...</span>
+                            <span class="user-role" id="userRole">Loading...</span>
+                        </div>
+                        <div class="user-menu">
+                            <button class="logout-btn" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div class="page-content" id="dashboard-page">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="active-robots">0</h3>
+                            <p>Active Robots</p>
+                            <div class="stat-detail">
+                                <span id="total-robots">5</span> Total Fleet
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completed-tasks">0</h3>
+                            <p>Tasks Completed</p>
+                            <div class="stat-detail">
+                                <span id="completion-rate">0%</span> Success Rate
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-distance">0m</h3>
+                            <p>Distance Traveled</p>
+                            <div class="stat-detail">
+                                <span id="avg-efficiency">0%</span> Avg Efficiency
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card info">
+                        <div class="stat-icon">
+                            <i class="fas fa-battery-three-quarters"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avg-battery">0%</h3>
+                            <p>Average Battery</p>
+                            <div class="stat-detail">
+                                <span id="robots-charging">0</span> Charging
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card danger">
+                        <div class="stat-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="maintenance-needed">0</h3>
+                            <p>Need Maintenance</p>
+                            <div class="stat-detail">
+                                <span id="operating-hours">0h</span> Total Hours
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card secondary">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avg-time">0s</h3>
+                            <p>Avg Task Time</p>
+                            <div class="stat-detail">
+                                <span id="pending-tasks">0</span> Pending
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Warehouse Map -->
+                    <div class="dashboard-card warehouse-map-card">
+                        <div class="card-header">
+                            <h3>Warehouse Live View</h3>
+                            <div class="card-controls">
+                                <button class="btn-icon" id="fullscreen-map">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="warehouse-canvas" width="800" height="500"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Robot Status -->
+                    <div class="dashboard-card robot-status-card">
+                        <div class="card-header">
+                            <h3>Robot Status</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="robot-status-list" class="robot-status-list">
+                                <!-- Robot status items will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-card activity-card">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="activity-feed" class="activity-feed">
+                                <!-- Activity items will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card quick-actions-card">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="quick-actions">
+                                <button class="action-btn primary" onclick="showTaskModal()">
+                                    <i class="fas fa-plus"></i>
+                                    New Task
+                                </button>
+                                <button class="action-btn secondary" onclick="pauseAllRobots()">
+                                    <i class="fas fa-pause"></i>
+                                    Pause All
+                                </button>
+                                <button class="action-btn success" onclick="resumeAllRobots()">
+                                    <i class="fas fa-play"></i>
+                                    Resume All
+                                </button>
+                                <button class="action-btn warning" onclick="chargeAllRobots()">
+                                    <i class="fas fa-battery-half"></i>
+                                    Charge All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Assignment Page -->
+            <div class="page-content hidden" id="tasks-page">
+                <div class="page-header">
+                    <h2>Task Assignment</h2>
+                    <button class="btn primary" onclick="showTaskModal()">
+                        <i class="fas fa-plus"></i>
+                        Create New Task
+                    </button>
+                </div>
+                
+                <div class="tasks-grid">
+                    <div class="task-form-card">
+                        <div class="card-header">
+                            <h3>Assign New Task</h3>
+                        </div>
+                        <div class="card-content">
+                            <form id="task-form" class="task-form">
+                                <div class="form-group">
+                                    <label for="medicine-select">Medicine</label>
+                                    <select id="medicine-select" required>
+                                        <option value="">Select Medicine</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="medicine-info" id="medicine-info" style="display: none;">
+                                    <div class="info-item">
+                                        <span class="info-label">Category:</span>
+                                        <span id="medicine-category"></span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Unit Weight:</span>
+                                        <span id="medicine-weight"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="room-select">Storage Room</label>
+                                        <select id="room-select" required>
+                                            <option value="">Select Room</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="rack-number">Rack Number (1-20)</label>
+                                        <input type="number" id="rack-number" placeholder="Rack #" min="1" max="20" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="quantity-input">Quantity</label>
+                                        <input type="number" id="quantity-input" placeholder="1" min="1" max="1000" value="1">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="total-weight">Total Weight</label>
+                                        <input type="text" id="total-weight" placeholder="Auto calculated" readonly>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="customer-input">Customer/Pharmacy</label>
+                                    <input type="text" id="customer-input" placeholder="Customer name" value="City Pharmacy">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="priority-select">Priority</label>
+                                    <select id="priority-select">
+                                        <option value="low">Low Priority</option>
+                                        <option value="normal" selected>Normal Priority</option>
+                                        <option value="high">High Priority</option>
+                                        <option value="urgent">Urgent Priority</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn primary full-width">
+                                        <i class="fas fa-robot"></i>
+                                        Assign Medicine Picking Task
+                                    </button>
+                                    <button type="button" class="btn secondary full-width" onclick="checkRobotAvailability()">
+                                        <i class="fas fa-search"></i>
+                                        Check Robot Availability
+                                    </button>
+                                    <button type="button" class="btn warning full-width" onclick="resetRobots()">
+                                        <i class="fas fa-refresh"></i>
+                                        Reset All Robots
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="active-tasks-card">
+                        <div class="card-header">
+                            <h3>Active Tasks</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="active-tasks-list" class="tasks-list">
+                                <!-- Active tasks will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other pages will be added here -->
+            <div class="page-content hidden" id="robots-page">
+                <div class="page-header">
+                    <h2>Robot Fleet Management</h2>
+                </div>
+                <div id="robots-grid" class="robots-grid">
+                    <!-- Robot cards will be populated here -->
+                </div>
+            </div>
+
+            <div class="page-content hidden" id="simulation-page">
+                <div class="page-header">
+                    <h2>Live Simulation</h2>
+                </div>
+                <div class="simulation-container">
+                    <canvas id="simulation-canvas" width="1200" height="800"></canvas>
+                </div>
+            </div>
+
+            <!-- Add other page content containers -->
+            <div class="page-content hidden" id="picklists-page">
+                <div class="page-header">
+                    <h2>Pick List Management</h2>
+                    <button class="btn primary" onclick="showPickListModal()">
+                        <i class="fas fa-plus"></i>
+                        Create Pick List
+                    </button>
+                </div>
+                <div id="picklists-container"></div>
+            </div>
+
+            <div class="page-content hidden" id="billing-page">
+                <div class="page-header">
+                    <h2>Billing & Order Status</h2>
+                </div>
+                <div id="billing-container"></div>
+            </div>
+
+            <div class="page-content hidden" id="charging-page">
+                <div class="page-header">
+                    <h2>Battery & Charging Status</h2>
+                </div>
+                <div id="charging-container"></div>
+            </div>
+
+            <div class="page-content hidden" id="analytics-page">
+                <div class="page-header">
+                    <h2>Analytics & Performance</h2>
+                    <button class="btn primary" onclick="refreshAnalytics()">
+                        <i class="fas fa-sync"></i>
+                        Refresh Data
+                    </button>
+                </div>
+                <div id="analytics-container">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <div class="card-header">
+                                <h3>Performance Metrics</h3>
+                            </div>
+                            <div class="card-content" id="performance-metrics">
+                                <!-- Performance data will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="card-header">
+                                <h3>Robot Efficiency</h3>
+                            </div>
+                            <div class="card-content" id="robot-efficiency">
+                                <!-- Robot efficiency data will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="card-header">
+                                <h3>System Health</h3>
+                            </div>
+                            <div class="card-content" id="system-health">
+                                <!-- System health data will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content hidden" id="maintenance-page">
+                <div class="page-header">
+                    <h2>Maintenance Management</h2>
+                    <button class="btn warning" onclick="scheduleAllMaintenance()">
+                        <i class="fas fa-calendar-plus"></i>
+                        Schedule All Maintenance
+                    </button>
+                </div>
+                <div id="maintenance-container">
+                    <div class="maintenance-grid">
+                        <!-- Maintenance cards will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content hidden" id="admin-page">
+                <div class="page-header">
+                    <h2>Admin Panel</h2>
+                    <div class="admin-warning">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Administrator Access Required</span>
+                    </div>
+                </div>
+                <div id="admin-container">
+                    <div class="admin-grid">
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-cogs"></i> System Controls</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="admin-controls">
+                                    <button class="btn danger" onclick="emergencyStop()">
+                                        <i class="fas fa-stop"></i>
+                                        Emergency Stop All
+                                    </button>
+                                    <button class="btn success" onclick="resumeAll()">
+                                        <i class="fas fa-play"></i>
+                                        Resume All Operations
+                                    </button>
+                                    <button class="btn warning" onclick="resetSystem()">
+                                        <i class="fas fa-redo"></i>
+                                        Reset System
+                                    </button>
+                                    <button class="btn primary" onclick="rebootSystem()">
+                                        <i class="fas fa-power-off"></i>
+                                        System Reboot
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-users"></i> User Management</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="user-list" id="user-list">
+                                    <div class="user-item">
+                                        <div class="user-info">
+                                            <i class="fas fa-user-shield"></i>
+                                            <span class="username">admin</span>
+                                            <span class="user-role admin">Administrator</span>
+                                        </div>
+                                        <div class="user-status online">Online</div>
+                                    </div>
+                                    <div class="user-item">
+                                        <div class="user-info">
+                                            <i class="fas fa-user-tie"></i>
+                                            <span class="username">manager</span>
+                                            <span class="user-role manager">Manager</span>
+                                        </div>
+                                        <div class="user-status offline">Offline</div>
+                                    </div>
+                                    <div class="user-item">
+                                        <div class="user-info">
+                                            <i class="fas fa-user"></i>
+                                            <span class="username">operator</span>
+                                            <span class="user-role operator">Operator</span>
+                                        </div>
+                                        <div class="user-status offline">Offline</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="security-settings">
+                                    <div class="setting-item">
+                                        <label>Session Timeout (hours)</label>
+                                        <input type="number" value="24" min="1" max="168" id="sessionTimeout">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Max Login Attempts</label>
+                                        <input type="number" value="5" min="3" max="10" id="maxAttempts">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Require Strong Passwords</label>
+                                        <input type="checkbox" checked id="strongPasswords">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Enable Two-Factor Authentication</label>
+                                        <input type="checkbox" id="twoFactor">
+                                    </div>
+                                    <button class="btn primary" onclick="updateSecuritySettings()">
+                                        <i class="fas fa-save"></i>
+                                        Save Settings
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line"></i> System Information</h3>
+                            </div>
+                            <div class="card-content" id="system-info">
+                                <div class="system-stats">
+                                    <div class="stat-row">
+                                        <span class="stat-label">System Uptime:</span>
+                                        <span class="stat-value" id="systemUptime">Loading...</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Active Sessions:</span>
+                                        <span class="stat-value" id="activeSessions">1</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Database Status:</span>
+                                        <span class="stat-value status-online">Connected</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Last Backup:</span>
+                                        <span class="stat-value" id="lastBackup">Never</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Security Level:</span>
+                                        <span class="stat-value status-high">High</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-history"></i> Activity Log</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="activity-log" id="activityLog">
+                                    <div class="log-entry">
+                                        <span class="log-time">12:34:56</span>
+                                        <span class="log-user">admin</span>
+                                        <span class="log-action">System login</span>
+                                        <span class="log-status success">Success</span>
+                                    </div>
+                                    <div class="log-entry">
+                                        <span class="log-time">12:30:15</span>
+                                        <span class="log-user">manager</span>
+                                        <span class="log-action">Failed login attempt</span>
+                                        <span class="log-status error">Failed</span>
+                                    </div>
+                                    <div class="log-entry">
+                                        <span class="log-time">12:25:42</span>
+                                        <span class="log-user">system</span>
+                                        <span class="log-action">Robot reset</span>
+                                        <span class="log-status info">Info</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <button class="modal-close" onclick="closeTaskModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Task form content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // Authentication check and setup
+        (function() {
+            const token = localStorage.getItem('authToken');
+            const userName = localStorage.getItem('userName');
+            const userRole = localStorage.getItem('userRole');
+            const userPermissions = JSON.parse(localStorage.getItem('userPermissions') || '[]');
+            
+            // Redirect to login if no token
+            if (!token) {
+                window.location.href = '/';
+                return;
+            }
+            
+            // Verify token with server
+            fetch('/api/auth/verify', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Token invalid');
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Update user info in header
+                document.getElementById('userName').textContent = data.user.username;
+                document.getElementById('userRole').textContent = data.user.role.charAt(0).toUpperCase() + data.user.role.slice(1);
+                
+                // Hide admin panel if not admin
+                if (data.user.role !== 'admin') {
+                    const adminNavItem = document.querySelector('[data-page="admin"]');
+                    if (adminNavItem) {
+                        adminNavItem.style.display = 'none';
+                    }
+                }
+                
+                // Hide analytics if no permission
+                if (!data.user.permissions.includes('view_analytics') && !data.user.permissions.includes('all')) {
+                    const analyticsNavItem = document.querySelector('[data-page="analytics"]');
+                    if (analyticsNavItem) {
+                        analyticsNavItem.style.display = 'none';
+                    }
+                }
+                
+                // Hide maintenance if no permission
+                if (!data.user.permissions.includes('manage_robots') && !data.user.permissions.includes('all')) {
+                    const maintenanceNavItem = document.querySelector('[data-page="maintenance"]');
+                    if (maintenanceNavItem) {
+                        maintenanceNavItem.style.display = 'none';
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Authentication failed:', error);
+                localStorage.clear();
+                window.location.href = '/';
+            });
+            
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                fetch('/api/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+                .then(() => {
+                    localStorage.clear();
+                    window.location.href = '/';
+                })
+                .catch(() => {
+                    // Even if logout fails, clear local storage and redirect
+                    localStorage.clear();
+                    window.location.href = '/';
+                });
+            });
+            
+            // Add token to all API requests
+            const originalFetch = window.fetch;
+            window.fetch = function(url, options = {}) {
+                if (url.startsWith('/api/')) {
+                    options.headers = options.headers || {};
+                    options.headers['Authorization'] = `Bearer ${token}`;
+                }
+                return originalFetch(url, options);
+            };
+        })();
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
